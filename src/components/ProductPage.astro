@@ -245,8 +245,8 @@ const rows = note
   ))}
 
   <!-- The landing: a closing panel on the band's surface, so the page is
-       framed at both ends: the ask and the product's line on the left,
-       the button on the right (the band's facts carry the source and the
+       framed at both ends: the ask and the product's line, the button
+       under them on the left edge (the band's facts carry the source and the
        version, so each is said once). Under it, the way back to every
        project and on to the next product. -->
   <section class="cta" aria-labelledby="cta-title" data-box>
@@ -511,19 +511,19 @@ const rows = note
   }
 
   /* The landing: a panel on the band's surface and radius, as wide as
-     the band (out to the window's gutters), the ask on the left and the
-     actions on the right, their last lines level. The band class gives it
-     the band's accent, focus ring and selection (base.css); its look is
-     set here, not shared with FettleBand. */
+     the band (out to the window's gutters): the ask, then the actions
+     under it on its left edge, at every width (on the right, a wide
+     window left the button stranded far from its line). The band class
+     gives it the band's accent, focus ring and selection (base.css); its
+     look is set here, not shared with FettleBand. */
   .cta {
     margin-top: var(--space-section);
   }
 
   .panel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--sp-6) var(--sp-8);
-    align-items: end;
+    gap: var(--sp-6);
+    justify-items: start;
     margin-inline: calc(-1 * var(--gutter));
     padding: var(--sp-8) var(--gutter);
     border-radius: var(--r-band);
@@ -641,12 +641,8 @@ const rows = note
       padding-top: 0;
     }
 
-    /* The panel stacks: the ask, then the actions under it, on its left
-       edge; its corners as the band's at this size. */
+    /* The panel's corners as the band's at this size. */
     .panel {
-      grid-template-columns: 1fr;
-      gap: var(--sp-6);
-      align-items: start;
       padding-block: var(--sp-7);
       border-radius: var(--r-band-narrow);
     }
