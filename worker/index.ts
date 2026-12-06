@@ -87,6 +87,7 @@ const CARDS = new Map([
   ["/idiff", "/idiff.txt"],
   ["/featherplay", "/featherplay.txt"],
   ["/tellall", "/tellall.txt"],
+  ["/facet", "/facet.txt"],
 ]);
 const TERMINAL = /^(curl|Wget|HTTPie|xh)\//i;
 const HELLO =

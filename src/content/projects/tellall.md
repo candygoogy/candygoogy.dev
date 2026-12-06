@@ -2,7 +2,7 @@
 name: tellall
 blurb: What an image or a text gives away, and a clean copy
 summary: "A privacy check for images and copied text. It tells you in plain sentences what they give away and makes a clean copy, on your device. Free and open source."
-featured: true
+featured: false
 kind: product
 status: live
 date: 2026-10-28

@@ -126,6 +126,23 @@ test(
 );
 
 test(
+  "home: the hero's shortlist has Facet, not tellall, which stays on /projects",
+  { skip },
+  () => {
+    const html = read("index.html");
+    const start = html.indexOf('id="index-title"');
+    assert.ok(start > 0, "the hero has its index");
+    const index = html.slice(start, html.indexOf("</nav>", start));
+    assert.match(index, /href="\/facet"/);
+    assert.equal(index.includes('href="/tellall"'), false);
+    assert.match(
+      element(read("projects.html"), "products"),
+      /<li id="tellall"/,
+    );
+  },
+);
+
+test(
   "/projects: each group keeps its id and heading; products are entries, the rest ledger items",
   { skip },
   () => {

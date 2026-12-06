@@ -25,6 +25,7 @@
       "/idiff",
       "/featherplay",
       "/tellall",
+      "/facet",
       "/colophon",
       "/api/*",
     ],

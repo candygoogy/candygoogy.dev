@@ -70,6 +70,25 @@ test(
   },
 );
 
+test(
+  "facet.html: its own headings and systems, and the release as its download",
+  { skip },
+  () => {
+    const html = read("facet.html");
+    assert.deepEqual(headings(html), ["What it does", "How you use it"]);
+    assert.match(
+      panel(html),
+      /<a class="get" href="https:\/\/github\.com\/candygoogy\/facet\/releases\/latest"[^>]*>\s*Download\s*</,
+    );
+    const data = schema(html);
+    assert.equal(data.operatingSystem, "Windows 11");
+    assert.equal(
+      data.downloadUrl,
+      "https://github.com/candygoogy/facet/releases/latest",
+    );
+  },
+);
+
 test("idiff.html: the headings and structured data as before", { skip }, () => {
   const html = read("idiff.html");
   assert.deepEqual(headings(html), [
@@ -85,7 +104,7 @@ test(
   "each product page: the story is a section of its own, after the band",
   { skip },
   () => {
-    for (const page of ["fettle", "featherplay", "tellall", "idiff"]) {
+    for (const page of ["fettle", "facet", "featherplay", "tellall", "idiff"]) {
       const html = read(`${page}.html`);
       const top = band(html);
       for (const part of ["Why", "What was hard", "What it won’t do"]) {
@@ -115,7 +134,7 @@ test(
   "each product page: the source and the version are said once, in the facts",
   { skip },
   () => {
-    for (const page of ["fettle", "featherplay", "tellall", "idiff"]) {
+    for (const page of ["fettle", "facet", "featherplay", "tellall", "idiff"]) {
       const html = read(`${page}.html`);
       const end = panel(html);
       assert.equal(
@@ -142,7 +161,7 @@ test(
   "a band without a picture is its head row only: no story column, no figure",
   { skip },
   () => {
-    for (const page of ["tellall", "idiff"]) {
+    for (const page of ["facet", "tellall", "idiff"]) {
       const top = band(read(`${page}.html`));
       assert.equal(/class="zig/.test(top), false, `${page}: an empty column`);
       assert.equal(top.includes("<figure"), false, `${page}: a figure`);
