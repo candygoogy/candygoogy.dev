@@ -166,6 +166,9 @@ const projects = defineCollection({
           })
           .optional(),
         draft: z.boolean().default(false),
+        // false keeps it out of /map.json until it has a station on the map
+        // (map.candygoogy.dev shows an id it hasn't placed as a plain box).
+        onMap: z.boolean().default(true),
       })
       .refine((p) => p.kind === "product" || p.images.length === 0, {
         message: "Only products have images; rows are text only.",

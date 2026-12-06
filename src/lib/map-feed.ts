@@ -103,33 +103,39 @@ export async function buildMapFeed(): Promise<MapFeed> {
   ];
 
   // In the site's order (lib/projects.ts), with the links the facts and
-  // rows show: the live site by its address, then the source.
-  const projects: FeedNode[] = (await orderedProjects()).map((p) => {
-    const { data } = p;
-    const projectLinks: Link[] = [];
-    if (data.links.live)
-      projectLinks.push({
-        label: host(data.links.live),
-        href: data.links.live,
-      });
-    if (data.links.source)
-      projectLinks.push({ label: "Source on GitHub", href: data.links.source });
-    return {
-      id: p.id,
-      kind: "project",
-      name: data.name,
-      blurb: data.blurb,
-      summary: data.summary,
-      status: data.status,
-      ...opt("version", release(p).version),
-      ...opt("runsOn", data.runsOn),
-      ...opt("license", data.license),
-      stack: data.stack,
-      links: projectLinks,
-      updated: data.date.toISOString().slice(0, 10),
-      ...opt("page", data.kind === "product" ? `/${p.id}` : undefined),
-    };
-  });
+  // rows show: the live site by its address, then the source. A project
+  // with onMap: false waits for its station and is left out.
+  const projects: FeedNode[] = (await orderedProjects())
+    .filter((p) => p.data.onMap)
+    .map((p) => {
+      const { data } = p;
+      const projectLinks: Link[] = [];
+      if (data.links.live)
+        projectLinks.push({
+          label: host(data.links.live),
+          href: data.links.live,
+        });
+      if (data.links.source)
+        projectLinks.push({
+          label: "Source on GitHub",
+          href: data.links.source,
+        });
+      return {
+        id: p.id,
+        kind: "project",
+        name: data.name,
+        blurb: data.blurb,
+        summary: data.summary,
+        status: data.status,
+        ...opt("version", release(p).version),
+        ...opt("runsOn", data.runsOn),
+        ...opt("license", data.license),
+        stack: data.stack,
+        links: projectLinks,
+        updated: data.date.toISOString().slice(0, 10),
+        ...opt("page", data.kind === "product" ? `/${p.id}` : undefined),
+      };
+    });
 
   const homelab = uses.sections.find((s) => s.id === "homelab");
   if (!homelab || !("net" in homelab))

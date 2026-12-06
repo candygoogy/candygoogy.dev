@@ -12,6 +12,8 @@ license: MIT or Apache-2.0
 runsOn: Windows 11 22H2 or later (x64)
 os: "Windows 11"
 category: UtilitiesApplication
+# Off the map until its station is built (Docs\candygoogy\map\BACKLOG.md).
+onMap: false
 stack: [Rust, GPUI, Direct2D]
 story:
   why: "What I like about Snipping Tool is that it does what I ask and nothing else. What annoys me is that it’s sometimes slow. So I made the same simple tool, with the same keys and the same quick editing, that doesn’t make me wait. On my PC, Facet’s capture screen is up 13.8 ms after Win+Shift+S, less than one frame at 60 Hz. Snipping Tool’s takes 121 ms."

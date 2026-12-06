@@ -16,7 +16,7 @@ const skip = !existsSync(FEED) && "no dist/map.json: run `npm run build`";
 const raw = () => readFileSync(FEED, "utf8");
 
 // The published entries of a content collection, by id: not drafts, and
-// for experiments not retired.
+// for experiments not retired. Projects with onMap: false are left out.
 const published = (dir) =>
   readdirSync(new URL(`src/content/${dir}/`, ROOT))
     .filter((name) => name.endsWith(".md"))
@@ -27,7 +27,8 @@ const published = (dir) =>
         )?.[1] ?? "";
       return (
         !/^draft:\s*true\s*$/m.test(front) &&
-        !/^status:\s*retired\s*$/m.test(front)
+        !/^status:\s*retired\s*$/m.test(front) &&
+        !/^onMap:\s*false\s*$/m.test(front)
       );
     })
     .map((name) => name.slice(0, -".md".length));
@@ -47,6 +48,11 @@ test("every project and every experiment is in dist/map.json", { skip }, () => {
     children.map((c) => c.id).toSorted(),
     published("experiments").toSorted(),
   );
+});
+
+test("facet waits for its station: not in dist/map.json", { skip }, () => {
+  const { nodes } = JSON.parse(raw());
+  assert.ok(!nodes.some((n) => n.id === "facet"));
 });
 
 test("dist/map.json has no undefined, null or empty string", { skip }, () => {
