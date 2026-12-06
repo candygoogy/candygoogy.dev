@@ -245,10 +245,11 @@ const rows = note
   ))}
 
   <!-- The landing: a closing panel on the band's surface, so the page is
-       framed at both ends: the ask and the product's line, the button
-       under them on the left edge (the band's facts carry the source and the
-       version, so each is said once). Under it, the way back to every
-       project and on to the next product. -->
+       framed at both ends: the ask and the product's line, then a total
+       line as on a receipt: a rule across, the version, what it runs on and
+       the licence on the left, the button on the right (the owner chose
+       this over saying each fact only in the band, 2026-12-06). Under it,
+       the way back to every project and on to the next product. -->
   <section class="cta" aria-labelledby="cta-title" data-box>
     <div class="panel band rv">
       <div class="ask">
@@ -263,6 +264,20 @@ const rows = note
       </div>
       {get && (
         <div class="actions rv" data-d="160">
+          {(version || data.runsOn || data.license) && (
+            <p class="total">
+              {[version && <b>Version {version}</b>, data.runsOn, data.license]
+                .filter(Boolean)
+                .map((part, i, all) => (
+                  <>
+                    <span>
+                      {part}
+                      {i < all.length - 1 && " ·"}
+                    </span>{" "}
+                  </>
+                ))}
+            </p>
+          )}
           <a class="get" href={get}>
             {data.links.live ? "Visit the site" : "Download"}
           </a>
@@ -511,19 +526,17 @@ const rows = note
   }
 
   /* The landing: a panel on the band's surface and radius, as wide as
-     the band (out to the window's gutters): the ask, then the actions
-     under it on its left edge, at every width (on the right, a wide
-     window left the button stranded far from its line). The band class
-     gives it the band's accent, focus ring and selection (base.css); its
-     look is set here, not shared with FettleBand. */
+     the band (out to the window's gutters): the ask, then the total line
+     under a rule across the panel, the note at its start and the button
+     at its end, centred on each other. When they don't fit side by side
+     (a phone), the button comes first and the note under it. The band
+     class gives it the band's accent, focus ring and selection (base.css);
+     its look is set here, not shared with FettleBand. */
   .cta {
     margin-top: var(--space-section);
   }
 
   .panel {
-    display: grid;
-    gap: var(--sp-6);
-    justify-items: start;
     margin-inline: calc(-1 * var(--gutter));
     padding: var(--sp-8) var(--gutter);
     border-radius: var(--r-band);
@@ -543,6 +556,33 @@ const rows = note
     font-size: var(--fs-lede);
     color: var(--band-soft);
     text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-4) var(--sp-6);
+    margin-top: var(--sp-7);
+    padding-top: var(--sp-6);
+    border-top: var(--rule) solid var(--band-line);
+  }
+
+  /* Each part wraps as a whole, its dot ending the line before, so no
+     line starts with one. */
+  .total {
+    font-size: var(--fs-sm);
+    color: var(--band-soft);
+  }
+
+  .total span {
+    display: inline-block;
+  }
+
+  .total b {
+    font-weight: var(--fw-semibold);
+    color: var(--band-ink);
   }
 
   /* The one solid button on the site: the band's ink as its fill and the

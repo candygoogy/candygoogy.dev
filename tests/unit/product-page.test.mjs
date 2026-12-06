@@ -82,6 +82,16 @@ test(
     );
     const data = schema(html);
     assert.equal(data.operatingSystem, "Windows 11");
+    // The closing panel's total line: version, what it runs on, licence.
+    const total = /<p class="total"[^>]*>([\s\S]*?)<\/p>/
+      .exec(html)?.[1]
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    assert.equal(
+      total,
+      "Version 0.1.2 · Windows 11 22H2 or later (x64) · MIT or Apache-2.0",
+    );
     assert.deepEqual(data.license, [
       "https://opensource.org/license/mit",
       "https://opensource.org/license/apache-2.0",
@@ -136,7 +146,7 @@ test(
 );
 
 test(
-  "each product page: the source and the version are said once, in the facts",
+  "each product page: the source is said once, in the facts; the version there and in the panel's total line",
   { skip },
   () => {
     for (const page of ["fettle", "facet", "featherplay", "tellall", "idiff"]) {
@@ -147,7 +157,18 @@ test(
         false,
         `${page}: Source twice`,
       );
-      assert.equal(/version/i.test(end), false, `${page}: the version twice`);
+      // The owner's choice (2026-12-06): the panel ends on a total line
+      // that repeats the version, what it runs on and the licence.
+      assert.equal(
+        end.match(/version/gi)?.length,
+        1,
+        `${page}: the version once in the panel`,
+      );
+      assert.match(
+        end,
+        /<p class="total"[^>]*>\s*<span[^>]*>\s*<b[^>]*>Version \d/,
+        `${page}: the version leads the total line`,
+      );
       // The panel's one link is its button; All projects and Next follow.
       const links = end.slice(0, end.indexOf('class="way')).match(/<a /g) ?? [];
       assert.equal(links.length, 1, `${page}: the panel has the button only`);
