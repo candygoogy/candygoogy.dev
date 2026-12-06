@@ -43,9 +43,13 @@ const schema = {
   applicationCategory: data.category,
   operatingSystem: data.os,
   softwareVersion: version,
-  license:
-    data.license &&
-    `https://opensource.org/license/${data.license.toLowerCase()}`,
+  // A dual licence ("MIT or Apache-2.0") gives one address per licence.
+  license: (() => {
+    const urls = (data.license?.split(" or ") ?? []).map(
+      (l) => `https://opensource.org/license/${l.toLowerCase()}`,
+    );
+    return urls.length > 1 ? urls : urls[0];
+  })(),
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@type": "Person", name: site.name, url: site.url },
   downloadUrl: own ? get : undefined,

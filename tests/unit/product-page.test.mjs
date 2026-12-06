@@ -82,6 +82,10 @@ test(
     );
     const data = schema(html);
     assert.equal(data.operatingSystem, "Windows 11");
+    assert.deepEqual(data.license, [
+      "https://opensource.org/license/mit",
+      "https://opensource.org/license/apache-2.0",
+    ]);
     assert.equal(
       data.downloadUrl,
       "https://github.com/candygoogy/facet/releases/latest",
@@ -97,6 +101,7 @@ test("idiff.html: the headings and structured data as before", { skip }, () => {
   ]);
   const data = schema(html);
   assert.equal(data.operatingSystem, "Windows 10, Windows 11");
+  assert.equal(data.license, "https://opensource.org/license/mit");
   assert.equal(data.applicationCategory, "UtilitiesApplication");
 });
 
