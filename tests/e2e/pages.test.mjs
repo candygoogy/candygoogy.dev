@@ -368,6 +368,37 @@ test(
   },
 );
 
+// Buttons and chips (a link or button shaped as a pill, filled or
+// outlined) are set in the body's text face on every page; the display
+// face is for headings and names. Product pages' Get button once wasn't.
+test("every pill-shaped control is set in the text face", OPTIONS, async () => {
+  const off = [];
+  for (const path of PAGES) {
+    const { context, page } = await open(path);
+    try {
+      const found = await page.evaluate(() => {
+        const text = getComputedStyle(document.body).fontFamily;
+        return [...document.querySelectorAll("a, button")]
+          .filter((el) => {
+            const c = getComputedStyle(el);
+            const { height } = el.getBoundingClientRect();
+            const shaped =
+              height > 0 &&
+              parseFloat(c.borderTopLeftRadius) >= height / 2 - 1 &&
+              (c.backgroundColor !== "rgba(0, 0, 0, 0)" ||
+                c.borderTopWidth !== "0px");
+            return shaped && c.fontFamily !== text;
+          })
+          .map((el) => `"${el.textContent.trim().replace(/\s+/g, " ")}"`);
+      });
+      off.push(...found.map((label) => `${path}: ${label}`));
+    } finally {
+      await context.close();
+    }
+  }
+  assert.deepEqual(off, []);
+});
+
 test(
   "/colophon's Source row names the same build as the footer's stamp",
   OPTIONS,

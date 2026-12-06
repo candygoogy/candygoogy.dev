@@ -546,7 +546,9 @@ const rows = note
   }
 
   /* The one solid button on the site: the band's ink as its fill and the
-     band's color as its text, the accent on hover. */
+     band's color as its text, the accent on hover. Its label is set like
+     every other control (Contact's email pill): the text face, semibold;
+     the display face is for headings and names. */
   .get {
     display: inline-flex;
     align-items: center;
@@ -555,8 +557,7 @@ const rows = note
     border-radius: var(--r-pill);
     background: var(--band-ink);
     color: var(--band);
-    font: var(--fw-d-bold) var(--fs-body) / var(--lh-body) var(--ff-display);
-    letter-spacing: var(--ls-d-sm);
+    font: var(--fw-semibold) var(--fs-body) / var(--lh-body) var(--ff-text);
     transition:
       background-color var(--dur-ui) var(--ease-out),
       transform var(--dur-fast) var(--ease-out);
