@@ -81,7 +81,8 @@ async function source() {
 // square) image for any other.
 function region(width, height, sha256) {
   const side = Math.min(width, height);
-  const known = sha256 === avatarCrop.sha256;
+  const known =
+    sha256 === avatarCrop.sha256 || sha256 === avatarCrop.fallbackSha256;
   if (!known) {
     warnings++;
     console.warn(

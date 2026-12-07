@@ -72,5 +72,5 @@ Headings are set in [Newsreader](https://github.com/productiontype/Newsreader) b
 - **Code** (everything that makes the site work) is under the [MIT License](LICENSE).
 - The **fonts** in `src/fonts/` are under the SIL Open Font License 1.1 (see [Fonts](#fonts)).
 - **Content** (the writing, project descriptions, screenshots, images, logos and the candygoogy name and identity) is **© candygoogy, all rights reserved**. It isn't covered by the MIT License, so please don't reuse it without asking.
-- The **avatar** artwork (contact card and site icon) is by [@dark_night1109](https://x.com/dark_night1109/status/2104328383211737219). It belongs to the artist and isn't covered by the © candygoogy content line or the MIT License. The avatar comes from the GitHub profile at build time; update this credit if it changes.
+- The **avatar** image (contact card and site icon) is a crop from [_Cosmic Princess Kaguya!_](https://www.cho-kaguyahime.com/) (Studio Colorido / Studio Chromato). It belongs to its rights holders and isn't covered by the © candygoogy content line or the MIT License. The avatar comes from the GitHub profile at build time; update this credit if it changes.
 - The **Fettle** marks and screenshots belong to the Fettle project. Third-party names and sites mentioned here belong to their owners.
